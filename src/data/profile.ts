@@ -9,6 +9,7 @@ export const profile = {
   email: 'andrew.prawira.tunggono@gmail.com',
   phone: '+6281286840938',
   linkedin: 'https://www.linkedin.com/in/andrew-prawira-tunggono/',
+  github: 'https://github.com/andrewprt',
 }
 
 export interface Job {

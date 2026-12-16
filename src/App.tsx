@@ -93,14 +93,36 @@ export default function App() {
       </main>
 
       <footer id="contact" className="contact">
-        <div>
-          <h2>Contact</h2>
-          <a className="email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <a href={`tel:${profile.phone}`}>{profile.phone}</a>
-          <a href={profile.linkedin}>LinkedIn</a>
-        </div>
+        <h2>Contact</h2>
+        <ul className="contact-cards">
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <strong>Email</strong>
+              <span>{profile.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${profile.phone}`}>
+              <strong>Phone</strong>
+              <span>{profile.phone.replace(/^(\+62)(\d{3})(\d{4})/, '$1 $2 $3 ')}</span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.linkedin}>
+              <strong>LinkedIn</strong>
+              <span>{profile.linkedin.split('/in/')[1].replace('/', '')}</span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.github}>
+              <strong>GitHub</strong>
+              <span>{profile.github.split('github.com/')[1]}</span>
+            </a>
+          </li>
+        </ul>
+        <p className="contact-name" aria-hidden="true">
+          {profile.name}
+        </p>
       </footer>
     </>
   )
